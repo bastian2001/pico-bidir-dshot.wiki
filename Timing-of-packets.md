@@ -1,4 +1,4 @@
-The library uses completely asynchronous functions. That means, when you use `sendThrottle(s)`, `sendRaw11Bit` or `sendRaw12Bit`, the data is sent to the PIO, and from then on the PIO is completely self-contained: No CPU interrupt or supervision needed. In case of bidirectional DShot, the return packet (eRPM telemetry, and also EDT frames) is also received completely automatically and buffered in the PIO buffer. That means that you need to wait between each packet. How long? Let's find out.
+The library uses completely asynchronous functions. That means, when you use `sendThrottle(s)`, `sendRaw11Bit` or `sendRaw12Bit`, the data is sent to the PIO, and from then on the PIO is completely self-contained: No CPU interrupt or supervision needed. The PIO sends the data with the correct bit timings automatically, no need for the CPU to wait for it to complete. In case of bidirectional DShot, the return packet (eRPM telemetry, and also EDT frames) is also received completely automatically and buffered in the PIO buffer. That means that you need to wait manually (or do other operations) between the packets. How long? Let's find out.
 
 ## Normal DShot
 
