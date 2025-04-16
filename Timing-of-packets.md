@@ -31,7 +31,7 @@ To wrap up: Each frame has a flexible part (2x frame time), and a fixed part (2x
 
 You can notice two things:
 - DShot150 is no longer there. That is because Bidirectional DShot does not support 150kBaud. The library allows this, but it is strongly discouraged and will not work on most ESCs.
-- The gains from higher frequencies are not as strong. Because of the fixed 60µs that we have to wait in total (that are independent of the DShot speed), the gains by increasing the speed are not as strong. DShot1200 is not even twice as fast as DShot600. There's nothing we can do about it, as the protocol is defined this way. The RP2040/RP2350 supports faster sending and receiving, but it is just forbidden. If the ESC somehow responds to the packet earlier though, the library will still accept that (and it also allows you to send quicker).
+- The gains from higher frequencies are not as strong. Because of the fixed 60µs that we have to wait in total (that are independent of the DShot speed), the gains by increasing the speed are not as strong. DShot1200 is not even twice as fast as DShot300. There's nothing we can do about it, as the protocol is defined this way. The RP2040/RP2350 supports faster sending and receiving, but it is just forbidden. If the ESC somehow responds to the packet earlier though, the library will still accept that (and it also allows you to send quicker).
 
 For more info, visit [DShot - the missing Handbook](https://brushlesswhoop.com/dshot-and-bidirectional-dshot/#frame-structure)
 
